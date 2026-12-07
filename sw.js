@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mappaguru-exam-v6'; // naik versi agar HP siswa memuat script baru
+const CACHE_NAME = 'mappaguru-exam-v7'; // naik versi agar HP siswa memuat script baru
 
 // Daftar file yang WAJIB ada di GitHub dengan nama yang persis sama
 const urlsToCache = [
@@ -44,6 +44,3 @@ self.addEventListener('fetch', event => {
       })
   );
 });
-
-
-
