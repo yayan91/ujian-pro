@@ -226,18 +226,56 @@
         </div>
 
         <div id="page-admin-monitor" class="page">
-            <h4 style="margin: 0 0 10px 5px; color: var(--text-main);">Radar Live Status</h4>
-            
-            <button onclick="hapusSemuaLive()" style="width:100%; background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 10px; font-weight: 600; margin-bottom: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);">
+            <h4 style="margin: 0 0 12px 5px; color: var(--text-main);">Radar Live Status</h4>
+
+            <div class="admin-stat-grid" style="gap: 10px; margin-bottom: 12px;">
+                <div id="card-radar-aktif" class="admin-stat-card" onclick="setFilterRadar('aktif')" style="cursor: pointer; padding: 10px; background: #f0fdf4; border: 2px solid transparent;">
+                    <div style="font-size: 11px; font-weight: 600; color: #166534;">Aktif</div>
+                    <div class="admin-stat-num" id="rs-aktif" style="color: #166534; font-size: 24px;">0</div>
+                </div>
+                <div id="card-radar-terputus" class="admin-stat-card" onclick="setFilterRadar('terputus')" style="cursor: pointer; padding: 10px; background: #fffbeb; border: 2px solid transparent;">
+                    <div style="font-size: 11px; font-weight: 600; color: #92400e;">Terputus</div>
+                    <div class="admin-stat-num" id="rs-terputus" style="color: #92400e; font-size: 24px;">0</div>
+                </div>
+                <div id="card-radar-pelanggaran" class="admin-stat-card" onclick="setFilterRadar('pelanggaran')" style="cursor: pointer; padding: 10px; background: #fef2f2; border: 2px solid transparent;">
+                    <div style="font-size: 11px; font-weight: 600; color: #991b1b;">Pelanggaran</div>
+                    <div class="admin-stat-num" id="rs-pelanggaran" style="color: #991b1b; font-size: 24px;">0</div>
+                </div>
+                <div id="card-radar-selesai" class="admin-stat-card" onclick="setFilterRadar('selesai')" style="cursor: pointer; padding: 10px; background: #f1f5f9; border: 2px solid transparent;">
+                    <div style="font-size: 11px; font-weight: 600; color: #475569;">Selesai</div>
+                    <div class="admin-stat-num" id="rs-selesai" style="color: #475569; font-size: 24px;">0</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px;">
+                <button id="chip-radar-semua" onclick="setFilterRadar('semua')" style="flex-shrink: 0; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: #1e40af; color: white;">Semua</button><button id="chip-radar-aktif" onclick="setFilterRadar('aktif')" style="flex-shrink: 0; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: #e2e8f0; color: #475569;">Aktif</button><button id="chip-radar-terputus" onclick="setFilterRadar('terputus')" style="flex-shrink: 0; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: #e2e8f0; color: #475569;">Terputus</button><button id="chip-radar-pelanggaran" onclick="setFilterRadar('pelanggaran')" style="flex-shrink: 0; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: #e2e8f0; color: #475569;">Pelanggaran</button><button id="chip-radar-selesai" onclick="setFilterRadar('selesai')" style="flex-shrink: 0; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: #e2e8f0; color: #475569;">Selesai</button>
+            </div>
+
+            <div style="display: flex; gap: 4px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px;">
+                <button id="mode-radar-daftar" onclick="setModeRadar('daftar')" style="flex: 1; padding: 8px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; border-radius: 8px; background: white; color: #1e40af; box-shadow: 0 2px 6px rgba(0,0,0,0.08);"><i class="fas fa-list"></i> Daftar</button>
+                <button id="mode-radar-kelas" onclick="setModeRadar('kelas')" style="flex: 1; padding: 8px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; border-radius: 8px; background: transparent; color: #64748b;"><i class="fas fa-layer-group"></i> Per kelas</button>
+            </div>
+
+            <div style="position: relative; margin-bottom: 12px;">
+                <input type="text" id="search-radar" class="form-input" placeholder="🔍 Cari nama atau kelas..." onkeyup="cariRadar()" style="padding: 12px 15px; margin-bottom: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+            </div>
+
+            <div id="baris-per-halaman-radar" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Per halaman:</span>
+                <select id="halaman-radar" onchange="cariRadar()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; outline: none; background: #f8fafc;">
+                    <option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="9999">Semua</option>
+                </select>
+            </div>
+
+            <div id="list-live-monitor">
+                <p style="text-align: center; font-size: 13px; color: var(--text-muted);">Klik "Segarkan Data" di Dashboard.</p>
+            </div>
+            <div id="nav-radar"></div>
+
+            <button onclick="hapusSemuaLive()" style="width:100%; background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 10px; font-weight: 600; margin-top: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);">
                 <i class="fas fa-broom"></i> Bersihkan Radar (Sesi Baru)
             </button>
-			<div style="position: relative; margin-bottom: 15px;">
-                <input type="text" id="search-radar" class="form-input" placeholder="🔍 Cari nama atau kelas..." onkeyup="renderRadarLive()" style="padding: 12px 15px; margin-bottom: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
-            </div>
-            <div id="list-live-monitor">
-                <p style="text-align: center; font-size: 13px; color: var(--text-muted);">Klik "Segarkan Data" di Dashboard.</p>
-            </div>
-        </div>
+        </div>
 
         <div id="page-admin-log" class="page">
             <h4 style="margin: 0 0 10px 5px; color: var(--text-main);">Log Pelanggaran</h4>
@@ -245,11 +283,18 @@
                 <i class="fas fa-trash-alt"></i> Kosongkan Semua Log
             </button>
 			<div style="position: relative; margin-bottom: 15px;">
-                <input type="text" id="search-log" class="form-input" placeholder="🔍 Cari nama atau pelanggaran..." onkeyup="renderLogKecurangan()" style="padding: 12px 15px; margin-bottom: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                <input type="text" id="search-log" class="form-input" placeholder="🔍 Cari nama atau pelanggaran..." onkeyup="cariLog()" style="padding: 12px 15px; margin-bottom: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
             </div>
+            <div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Per halaman:</span>
+                <select id="halaman-log" onchange="cariLog()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; outline: none; background: #f8fafc;">
+                    <option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="9999">Semua</option>
+                </select>
+            </div>
             <div id="list-log-kecurangan">
                 <p style="text-align: center; font-size: 13px; color: var(--text-muted);">Belum ada data ditarik.</p>
             </div>
+            <div id="nav-log"></div>
         </div>
 
        <div id="page-admin-kendali" class="page">
@@ -257,19 +302,29 @@
             
             <div class="card" style="border-left: 4px solid #10b981; padding: 15px;">
                 <div class="card-title"><i class="fas fa-unlock-alt"></i> Buka Blokir Siswa</div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px;">
-                    <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Data per halaman:</span>
-                    <select id="admin-pagination" onchange="renderDaftarBlokir()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; outline: none; background: #f8fafc;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px;">
+                    <select id="filter-kelas-blokir" onchange="cariBlokir()" style="flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; outline: none; background: #f8fafc;">
+                        <option value="">Semua Kelas</option>
+                    </select>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Per halaman:</span>
+                    <select id="admin-pagination" onchange="cariBlokir()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; outline: none; background: #f8fafc;">
                         <option value="5">5</option>
-                        <option value="10">10</option>
+                        <option value="10" selected>10</option>
                         <option value="20">20</option>
                         <option value="50">50</option>
                         <option value="9999">Semua</option>
                     </select>
                 </div>
-                <div id="list-admin-blocked" style="max-height: 250px; overflow-y: auto; padding-right: 5px;">
+                <button id="btn-buka-terpilih" onclick="bukaBlokirTerpilih()" style="width: 100%; background: #1e40af; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 8px; opacity: 0.5;" disabled><i class="fas fa-check-square"></i> Buka Terpilih (0)</button>
+                <button id="btn-buka-kelas" onclick="bukaBlokirKelas()" style="display: none; width: 100%; background: #0ea5e9; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 8px;"></button>
+                <button id="btn-buka-semua" onclick="bukaBlokirSemua()" style="width: 100%; background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 12px;"><i class="fas fa-unlock"></i> Buka Semua Blokir</button>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; cursor: pointer;">
+                    <input type="checkbox" id="cek-semua-blokir" onchange="pilihSemuaTampil(this.checked)" style="width: 18px; height: 18px;"> Pilih semua di halaman ini
+                </label>
+                <div id="list-admin-blocked" style="max-height: 320px; overflow-y: auto; padding-right: 5px;">
                     <p style="text-align: center; font-size: 12px; color: #94a3b8;">Tidak ada siswa terblokir.</p>
                 </div>
+                <div id="nav-blokir"></div>
             </div>
 
             <div class="card" style="border-left: 4px solid #f59e0b; padding: 15px; position: relative;">
