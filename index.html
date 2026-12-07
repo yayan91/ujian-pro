@@ -341,6 +341,14 @@
                 </div>
 
                 <button class="btn-action-admin btn-reset" onclick="aksiAdmin('reset_device')"><i class="fas fa-sync"></i> Reset Device ID Siswa</button>
+                <div style="border-top: 1px dashed #e2e8f0; margin-top: 16px; padding-top: 12px;">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;"><i class="fas fa-users"></i> Reset Massal</div>
+                    <select id="filter-kelas-reset" onchange="perbaruiTombolResetMassal()" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; outline: none; background: #f8fafc;">
+                        <option value="">-- Pilih kelas --</option>
+                    </select>
+                    <button id="btn-reset-kelas" class="btn-action-admin btn-reset" onclick="resetDeviceKelas()" disabled style="opacity: 0.5;"><i class="fas fa-sync"></i> Reset Satu Kelas</button>
+                    <button class="btn-action-admin" style="background: #ef4444; color: white;" onclick="resetDeviceSemua()"><i class="fas fa-exclamation-triangle"></i> Reset Semua Siswa</button>
+                </div>
             </div>
         </div>
 
