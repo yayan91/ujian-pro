@@ -19,8 +19,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 	
-	<link rel="stylesheet" href="style.min.css">
+	<link rel="stylesheet" href="style.css">
    
 </head>
 <body>
@@ -287,6 +288,17 @@
                 <button class="btn-action-admin btn-reset" onclick="aksiAdmin('reset_device')"><i class="fas fa-sync"></i> Reset Device ID Siswa</button>
             </div>
         </div>
+
+        <div id="page-admin-kelola" class="page">
+            <h4 style="margin: 0 0 12px 5px; color: var(--text-main);">Kelola Data</h4>
+            <div class="kelola-tabs">
+                <button class="kelola-tab active" data-tab="siswa" onclick="kelolaGantiTab('siswa')"><i class="fas fa-user-graduate"></i> Siswa</button>
+                <button class="kelola-tab" data-tab="ujian" onclick="kelolaGantiTab('ujian')"><i class="fas fa-file-alt"></i> Ujian</button>
+                <button class="kelola-tab" data-tab="pengumuman" onclick="kelolaGantiTab('pengumuman')"><i class="fas fa-bullhorn"></i> Info</button>
+                <button class="kelola-tab" data-tab="lokasi" onclick="kelolaGantiTab('lokasi')"><i class="fas fa-map-marker-alt"></i> Lokasi</button>
+            </div>
+            <div id="kelola-konten"></div>
+        </div>
     </div>
 
     <div class="bottom-nav" id="bottom-navbar-admin">
@@ -294,6 +306,7 @@
        <div class="nav-item" onclick="navigasiAdmin('admin-monitor', this)"><i class="fas fa-broadcast-tower"></i>Radar</div>
         <div class="nav-item" onclick="navigasiAdmin('admin-log', this)"><i class="fas fa-clipboard-list"></i>Logs</div>
         <div class="nav-item" onclick="navigasiAdmin('admin-kendali', this)"><i class="fas fa-tools"></i>Kendali</div>
+        <div class="nav-item" onclick="navigasiAdmin('admin-kelola', this); kelolaInit();"><i class="fas fa-database"></i>Kelola</div>
     </div>
 </div>
 
