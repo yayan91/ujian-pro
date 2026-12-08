@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mappaguru-exam-v10'; // naik versi agar HP siswa memuat script baru
+const CACHE_NAME = 'mappaguru-exam-v12'; // naik versi agar HP siswa memuat script baru
 
 // Daftar file yang WAJIB ada di GitHub dengan nama yang persis sama
 const urlsToCache = [
